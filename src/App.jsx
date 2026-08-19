@@ -123,6 +123,11 @@ const App = () => {
       setRescuePokemon([...starterPokemon, { ...prisoner, rescued: true }]);
     }
   };
+  const handleTransportOutside = () => {
+    setPrisoner(null);
+    setGamePhase("escaped");
+    confetti({ particleCount: 120, spread: 80, origin: { y: 0.5 } });
+  };
 
   return (
     <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 font-sans">
@@ -145,7 +150,18 @@ const App = () => {
         </span>
       </p>
 
-      <Castle question={question} answer={answer} handleAnswer={handleAnswer} />
+      <Castle
+        question={question}
+        answer={answer}
+        handleAnswer={handleAnswer}
+        prisoner={prisoner}
+        gamePhase={gamePhase}
+        rescuePokemon={rescuePokemon}
+        starterPokemon={starterPokemon}
+        onCallPod={handleCallPod}
+        onEnterPod={handleEnterPod}
+        onTransportOutside={handleTransportOutside}
+      />
     </div>
   );
 };
