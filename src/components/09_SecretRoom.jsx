@@ -1,6 +1,8 @@
-import React from "react";
+import React, { useContext } from "react";
+import { MessageContext } from "../context/MessageContext";
 
-function SecretRoom({ question, answer, handleAnswer }) {
+function SecretRoom() {
+  const { question, answer, handleAnswer } = useContext(MessageContext);
   return (
     <div className="w-full bg-slate-800 p-6 rounded-xl flex flex-col items-center border border-slate-700">
       <h2 className="text-3xl font-extrabold mb-4 text-white">SecretRoom</h2>

@@ -1,20 +1,10 @@
-import React, { useState } from "react";
+import React, { useContext } from "react";
 import Castle from "./components/01_Castle";
+import { MessageContext } from "./context/MessageContext";
 
 const App = () => {
   // declare React's a state variable
-  const [question, setQuestion] = useState("");
-  const [answer, setAnswer] = useState("");
-  const handleQuestion = (e) => {
-    console.log(e);
-    setQuestion(e.target.value);
-  };
-
-  const handleAnswer = (e) => {
-    console.log(e);
-    setAnswer(e.target.value);
-  };
-
+  const { question, answer, handleQuestion } = useContext(MessageContext);
   return (
     <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 font-sans">
       <p className="mb-2 text-purple-300">
@@ -36,7 +26,7 @@ const App = () => {
         </span>
       </p>
 
-      <Castle question={question} answer={answer} handleAnswer={handleAnswer} />
+      <Castle />
     </div>
   );
 };
